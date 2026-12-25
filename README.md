@@ -1,172 +1,230 @@
-# gym-web
+<h1 align="center">gym-web</h1>
 
-[Gymnasium](https://gymnasium.farama.org) reinforcement learning environments in the browser, as a `<gym-env>` element with widgets
-you switch on and off, and as a library with Gymnasium's own `make` / `reset` / `step`. Not affiliated with the Farama Foundation.
+<p align="center">
+  <b>Gymnasium's reinforcement learning environments, running in the browser.</b><br />
+  The same observations, actions, rewards and physics as Python. No server and no install.
+</p>
 
-| Package            | Environments                                                                                                                                  | Extra download                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `gym-web`          | CartPole, MountainCar, MountainCarContinuous, Pendulum, Acrobot, Blackjack, FrozenLake, CliffWalking, Taxi                                    | none                                   |
-| `gym-web-mujoco`   | Ant, HalfCheetah, Hopper, Humanoid, HumanoidStandup, InvertedPendulum, InvertedDoublePendulum, Pusher, Reacher, Swimmer, Walker2d (v4 and v5) | 6.1 MB engine                          |
-| `gym-web-box2d`    | LunarLander, BipedalWalker (each with its second version), CarRacing                                                                          | 115 KB engine                          |
-| `gym-web-ale`      | 104 Atari games as `ALE/…-v5`, plus the older v0 and v4 ids                                                                                   | 1.9 MB engine, and your own game files |
-| `gym-web-policies` | A neural network for every environment except Atari, with weights written by hand                                                             | none                                   |
+<p align="center">
+  <a href="https://github.com/TanmayAmbadkar/gym-web/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/TanmayAmbadkar/gym-web/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://www.npmjs.com/package/gym-web"><img alt="npm" src="https://img.shields.io/npm/v/gym-web" /></a>
+  <a href="#licence"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-blue" /></a>
+</p>
 
-## On a page
+<p align="center">
+  <a href="https://tanmayambadkar.github.io/gym-web/"><b>Live demo</b></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#environments">Environments</a> ·
+  <a href="packages/gym-web/README.md">Reference</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
+  <a href="https://tanmayambadkar.github.io/gym-web/watch.html"><img alt="Eight environments playing at once: HalfCheetah, LunarLander, CartPole, Ant, Taxi, CarRacing, BipedalWalker and MountainCar" src="docs/gym-web.gif" width="960" /></a>
+</p>
+
+Showing someone a reinforcement learning agent usually means a video, or asking them to set up Python. With gym-web the
+environment itself runs on your page. Readers can watch your policy, reset it, change the seed or take the controls.
+
+Use it for paper pages, course notes, blog posts and policy demos, or as a plain JavaScript library with Gymnasium's own `make`,
+`reset` and `step`.
+
+## Quick start
+
+One script and one tag put a live environment on any page:
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/gym-web@1/src/widget.js"></script>
-<gym-env env="CartPole-v1" widgets="view hud controls"></gym-env>
+
+<gym-env env="CartPole-v1"></gym-env>
 ```
 
-For MuJoCo, add its script too, in either order:
+Or use it as a library, in the browser or Node:
+
+```sh
+npm install gym-web
+```
+
+```js
+import { make } from 'gym-web';
+
+const env = make('CartPole-v1');
+let [observation, info] = env.reset({ seed: 42 });
+
+for (let t = 0; t < 500; t++) {
+  const action = env.action_space.sample();
+  const [next, reward, terminated, truncated] = env.step(action);
+  observation = next;
+  if (terminated || truncated) [observation, info] = env.reset();
+}
+```
+
+Not sure which options you want? The [builder](https://tanmayambadkar.github.io/gym-web/builder.html) lets you pick an environment
+and its widgets, then writes the code.
+
+## Why gym-web
+
+- **It matches Python.** The same seed and actions give the same episode, down to NumPy's random numbers. [See the numbers.](#accuracy)
+- **It covers Gymnasium.** Classic control, toy text, Box2D and MuJoCo, plus 104 Atari games.
+- **You choose what shows.** Eleven widgets, from the picture alone to a full panel with charts, sliders and a code editor.
+- **You load only what you use.** The core has no dependencies, and each physics engine is a separate add-on.
+- **It works anywhere.** A standard custom element for plain HTML, React, Vue or a static site, with TypeScript types included.
+
+## Environments
+
+| Package            | Environments                                                                                                                                  | Engine size |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `gym-web`          | CartPole, MountainCar, MountainCarContinuous, Pendulum, Acrobot, Blackjack, FrozenLake, CliffWalking, Taxi                                    | none        |
+| `gym-web-box2d`    | LunarLander, LunarLanderContinuous, BipedalWalker, BipedalWalkerHardcore, CarRacing                                                           | 115 KB      |
+| `gym-web-mujoco`   | Ant, HalfCheetah, Hopper, Humanoid, HumanoidStandup, InvertedPendulum, InvertedDoublePendulum, Pusher, Reacher, Swimmer, Walker2d (v4 and v5) | 6.1 MB      |
+| `gym-web-ale`      | 104 Atari games. [Bring your own ROMs](packages/gym-web-ale/README.md)                                                                        | 1.9 MB      |
+| `gym-web-policies` | Hand-written neural networks that play all of the above except Atari                                                                          | none        |
+
+Add-ons are one more script, in any order:
 
 ```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/gym-web@1/src/widget.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/gym-web-mujoco@1/src/index.js"></script>
+
 <gym-env env="Ant-v5"></gym-env>
 ```
 
-For Atari, add `gym-web-ale` and say where your game files are. No ROMs are included; see that package's README.
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/gym-web-ale@1/src/index.js"></script>
-<gym-env env="ALE/Breakout-v5" roms="/roms/"></gym-env>
-```
-
-To host it yourself, copy the packages to your site and serve them over HTTP.
-
 ## Widgets
 
-| Name          | What it shows                                                                     |
-| ------------- | --------------------------------------------------------------------------------- |
-| `picker`      | Environment menu. Limit it with `envs="CartPole-v1 Taxi-v4"`                      |
-| `view`        | The picture. Drawing code loads only when this is on                              |
-| `hud`         | Step, reward and return                                                           |
-| `camera`      | Follow and Reset view buttons, for 3D environments                                |
-| `controls`    | Play, step, reset, seed and speed                                                 |
-| `policy`      | Buttons to change who drives                                                      |
-| `code`        | JavaScript policy editor                                                          |
-| `network`     | The network that is driving, with its units lighting up. Needs `gym-web-policies` |
-| `actions`     | Sliders, or one button per action. Visitors can take over here                    |
-| `observation` | Every observation, by name                                                        |
-| `reward`      | Reward chart                                                                      |
+Name the ones you want, in HTML or from script:
 
-The default is `view hud controls`. Change it at any time: `el.enable('reward')`, `el.disable('hud')`, `el.widgets = ['view']`.
+```html
+<gym-env env="LunarLander-v3" widgets="view hud controls reward"></gym-env>
+```
 
-With `policy="manual"` the visitor plays. Arrow keys work once the element has focus (Taxi: `p` picks up, `d` drops off; Blackjack: `h` hits, `s` stands). LunarLander and CarRacing use the arrows too.
-Toy text games wait for each move.
+```js
+const el = document.querySelector('gym-env');
+el.enable('observation');
+el.disable('hud');
+```
 
-`code` runs what the visitor types with your page's permissions. Do not prefill it from a link or another user. It needs a security policy that allows inline scripts.
+`view` `hud` `controls` `picker` `camera` `policy` `actions` `observation` `reward` `network` `code`
 
-## Attributes
+Set `policy="manual"` and your visitors play, by keyboard or touch. Colours, fonts and sizes are CSS variables, such as `--gym-accent`
+and `--gym-height`.
 
-| Attribute | Values                                                    | Default         |
-| --------- | --------------------------------------------------------- | --------------- |
-| `env`     | any registered id                                         | `CartPole-v1`   |
-| `policy`  | `demo`, `network`, `random`, `zero`, `manual`, `code`     | `demo`          |
-| `seed`    | whole number                                              | random          |
-| `speed`   | number, or `max`                                          | `1`             |
-| `kwargs`  | JSON of Gymnasium arguments, e.g. `{"is_slippery":false}` |                 |
-| `follow`  | `true`, `false`                                           | `true`          |
-| `paused`  | present to start paused                                   |                 |
-| `roms`    | folder with Atari game files, for `gym-web-ale`           | ask the visitor |
-| `loading` | `lazy` waits until the element is near the screen         |                 |
+The [reference](packages/gym-web/README.md#widgets) covers every widget, attribute, event and method.
 
-## From script
+<p align="center">
+  <img width="640" alt="LunarLander with its score, controls, policy buttons, network, observations and reward chart" src="docs/widgets.png" />
+</p>
+
+## Show your own policy
+
+A policy is any function from an observation to an action:
 
 ```js
 import { createGym } from 'gym-web/widget';
-import 'gym-web-mujoco'; // only for MuJoCo environments
 
-const el = createGym('#demo', {
+createGym('#demo', {
   env: 'CartPole-v1',
-  widgets: ['view', 'reward'],
-  policy: (obs, t, env) => (obs[2] > 0 ? 1 : 0), // an action: a whole number, or one number per motor
-  theme: { accent: '#e4572e', height: '420px' },
+  widgets: ['view', 'hud', 'reward'],
+  policy: (observation) => (observation[2] + observation[3] > 0 ? 1 : 0),
 });
-el.addEventListener('episode', (e) => console.log(e.detail.return));
 ```
 
-Events: `ready` (each time an environment has loaded), `needsfile` (an Atari game file is missing), `step`, `episode`, `policyerror`, `error`.
-Methods: `play()`, `pause()`, `step(action?)`, `reset(seed?)`, `setPolicy(fn)`.
+To run a network you trained in PyTorch, export its weights as JSON:
 
-Style it with CSS variables: `--gym-height`, `--gym-accent`, `--gym-on-accent`, `--gym-bg`, `--gym-panel`, `--gym-ink`, `--gym-muted`, `--gym-line`,
-`--gym-negative`, `--gym-radius`, `--gym-font`. Colours follow the page's `color-scheme`. Each widget is also a `::part()` with its own name.
+```python
+layers = [m for m in model if isinstance(m, torch.nn.Linear)]
+json.dump(
+    [{"weights": m.weight.T.flatten().tolist(), "bias": m.bias.tolist()} for m in layers],
+    open("policy.json", "w"),
+)
+```
 
-## Without the element
+Then load them on the page. This is for an `nn.Sequential` with `Tanh` between its layers and one output per action:
 
 ```js
-import { init, make } from 'gym-web';
-import 'gym-web-mujoco';
+import { createGym } from 'gym-web/widget';
+import { Network } from 'gym-web-policies';
 
-const env = make('FrozenLake-v1', { is_slippery: false });
-let [obs, info] = env.reset({ seed: 42 });
+const saved = await (await fetch('policy.json')).json();
+const network = new Network({
+  layers: saved.map(({ weights, bias }, i) => ({
+    inputs: weights.length / bias.length,
+    outputs: bias.length,
+    weights,
+    bias,
+    activation: i < saved.length - 1 ? 'tanh' : 'linear',
+  })),
+  output: 'argmax', // or { low: [-1, -1], high: [1, 1] } for continuous actions
+});
 
-await init('Ant-v5'); // loads MuJoCo once. In Node: init('Ant-v5', { wasmBinary: fs.readFileSync(...) })
-const ant = make('Ant-v5');
+const policy = (observation) => network.act(observation);
+policy.network = network; // lets the network widget draw it
+createGym('#demo', { env: 'CartPole-v1', widgets: ['view', 'network'], policy });
 ```
 
-## Your own environments
-
-```js
-import { register, Env, Box, Discrete } from 'gym-web';
-
-class Walk extends Env {
-  action_space = new Discrete(2);
-  observation_space = new Box(-10, 10, [1], 'float32');
-  metadata = { render_modes: [], render_fps: 10 };
-  reset({ seed } = {}) {
-    this._seed(seed);
-    this.x = 0;
-    return [Float32Array.of(0), {}];
-  }
-  step(a) {
-    this.x += a ? 1 : -1;
-    return [Float32Array.of(this.x), -1, this.x === 5, false, {}];
-  }
-}
-register({ id: 'Walk-v0', entry_point: () => new Walk(), max_episode_steps: 100 });
-```
-
-It then works in `<gym-env env="Walk-v0">` too. For a picture, give the class `size = [w, h]` and `draw(ctx)`, and register it with
-`family: { View: async () => (await import('gym-web/src/canvas-view.js')).CanvasView }`.
-
-## How closely it matches Python
-
-Tested against Gymnasium 1.4.0 with the same seeds and actions:
-
-- Classic control and toy text: 171,555 of 171,563 observations are bit-identical; the other 8 differ by at most 1.5e-8.
-- MuJoCo: at most 4e-12 relative after one step. Long contact-rich episodes diverge through chaos, as Python does from itself after one rounding error.
-
-- Box2D: all 54,397 observations, rewards and endings bit-identical, CarRacing's pictures included.
-- Atari: every pixel, reward, life count and frame number identical over 36,860 steps, across all 352 ids.
-
-Not included: `make_vec`, wrappers other than TimeLimit, `ansi` and depth rendering, JAX versions. `Pusher-v4` runs in the element although Python
-refuses it on MuJoCo 3 or later; in the library, pass `{ force: true }`.
-
-## Good to know
-
-- A strict content security policy needs `'wasm-unsafe-eval'` for MuJoCo, Box2D and Atari. Full `unsafe-eval` is not needed.
-- Vite's dev server needs `optimizeDeps: { exclude: ['gym-web', 'gym-web-mujoco', 'gym-web-box2d', 'gym-web-ale', 'gym-web-policies'] }`.
-- Off-screen elements stop simulating. Browsers allow roughly 16 WebGL views at once.
+If you trained with normalised observations, apply the same normalisation first.
 
 ## Demos
 
-Live: https://tanmayambadkar.github.io/gym-web/
+|                                                                      |                                                                       |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [**Watch**](https://tanmayambadkar.github.io/gym-web/watch.html)     | A neural network playing each environment, with its units lighting up |
+| [**Play**](https://tanmayambadkar.github.io/gym-web/play.html)       | You against the network, from the same start                          |
+| [**Train**](https://tanmayambadkar.github.io/gym-web/train.html)     | Evolve a network from random weights, in the page                     |
+| [**Builder**](https://tanmayambadkar.github.io/gym-web/builder.html) | Choose widgets and copy the code                                      |
+| [**Atari**](https://tanmayambadkar.github.io/gym-web/atari.html)     | 104 games, with your own game files                                   |
 
-`npm install && npm start`, then open http://localhost:8000/site/:
+The networks' weights were written by hand, not trained. Some solve their environment and others only stand up;
+[their scores](packages/gym-web-policies/README.md#scores) are listed.
 
-- **Watch**: a network for every built-in environment, drawn live
-- **Play**: you against the network, from the same start
-- **Train**: evolve a network from random weights in the page
-- **Builder**: choose widgets and copy the code
-- **Atari** and **Minimal**
+## Accuracy
 
-`npm run build` gathers them in `dist` for any web server, and `.github/workflows/pages.yml` puts them on GitHub Pages.
+Each environment was compared with Python Gymnasium 1.4.0, using the same seeds and actions:
 
-## Development
+| Family                       | Result                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| Classic control and toy text | 171,555 of 171,563 observations are identical to the last bit. The rest differ by ≤ 1.5e-8 |
+| Box2D                        | All 54,397 observations, rewards and endings identical, including CarRacing's images       |
+| Atari                        | Every pixel and reward identical over 36,860 steps, across all 352 ids                     |
+| MuJoCo                       | Within 4e-12 (relative) after one step                                                     |
 
-`npm run check` runs the linter, type checks, tests and package checks. See [CONTRIBUTING.md](CONTRIBUTING.md), which also covers the full comparison with Python.
+Long MuJoCo runs with many contacts do drift apart. That is chaos at work: Python drifts from itself in the same way after a single
+rounding error. You can [run the comparison yourself](CONTRIBUTING.md#comparing-with-python).
+
+Vectorised environments, wrappers other than the time limit, and the JAX versions are not included.
+
+## Contributing
+
+Bug reports and pull requests are welcome, especially any difference you find from Python.
+
+```sh
+git clone https://github.com/TanmayAmbadkar/gym-web.git
+cd gym-web
+npm install
+npm start        # demos at http://localhost:8000/site/
+npm run check    # lint, types, tests and package checks
+```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the layout and the rules.
+
+## Citing
+
+```bibtex
+@software{ambadkar_gym_web,
+  author = {Ambadkar, Tanmay},
+  title  = {gym-web: Gymnasium environments in the browser},
+  year   = {2026},
+  url    = {https://github.com/TanmayAmbadkar/gym-web}
+}
+```
+
+## Thanks
+
+gym-web is built on the work of [Gymnasium](https://gymnasium.farama.org), [MuJoCo](https://mujoco.org),
+[Box2D](https://box2d.org) and [pybox2d](https://github.com/pybox2d/pybox2d), the
+[Arcade Learning Environment](https://github.com/Farama-Foundation/Arcade-Learning-Environment),
+[pygame-ce](https://pyga.me) and [three.js](https://threejs.org). It is an independent project, not affiliated with the Farama Foundation.
 
 ## Licence
 
-MIT for `gym-web`, `gym-web-mujoco`, `gym-web-policies` and most of `gym-web-box2d`, whose drawing module is LGPL-2.1-or-later. Third-party notices are in each package's `licenses` folder. `gym-web-ale` is GPL-2.0-only.
+[MIT](LICENSE), with two exceptions: `gym-web-ale` is GPL-2.0-only, because the emulator it uses is, and one drawing module in
+`gym-web-box2d` is LGPL-2.1-or-later. Third-party notices are in each package.
