@@ -1,0 +1,3 @@
+#pragma once
+#include <float.h>
+namespace std { template <class T> struct numeric_limits; template <> struct numeric_limits<float> { static constexpr float infinity() { return __builtin_inff(); } static constexpr float max() { return FLT_MAX; } static constexpr float epsilon() { return FLT_EPSILON; } }; }

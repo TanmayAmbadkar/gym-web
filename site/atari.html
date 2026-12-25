@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>Gym-web Atari</title>
+    <meta
+      name="claude:search"
+      content="Gymnasium's Atari 2600 reinforcement learning environments (ALE) running in a web page. Choose your own ROM file, then play with keys or touch buttons or watch a demo policy, switch widgets on or off, and copy the embed code. No games are included. Dark blue page with a game screen. Also known as an Atari emulator for AI research or a widget builder."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body data-env="ALE/Breakout-v5" data-widgets="view hud controls actions" data-key="gymweb-atari">
+    <style>
+      header {
+        padding-block: 22px 18px;
+      }
+      header p {
+        color: var(--soft);
+        margin-top: 8px;
+        max-width: 60ch;
+      }
+      .build {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 28px;
+        align-items: start;
+        padding-bottom: 40px;
+      }
+      @media (max-width: 900px) {
+        .build {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      #site {
+        border-radius: 12px;
+        padding: clamp(10px, 2vw, 22px);
+        color-scheme: light;
+        background: #dfe9f2;
+      }
+      #site.dark {
+        color-scheme: dark;
+        background: #050f1b;
+      }
+      .opts {
+        display: grid;
+        gap: 20px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 0 8px;
+      }
+      #wid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 4px;
+      }
+      #wid label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      #wid input {
+        appearance: none;
+        flex: none;
+        width: 40px;
+        min-height: 24px;
+        height: 24px;
+        border-radius: 12px;
+        padding: 0;
+        position: relative;
+        cursor: pointer;
+      }
+      #wid input::after {
+        content: '';
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--soft);
+      }
+      #wid input:checked {
+        background: var(--sky);
+        border-color: var(--sky);
+      }
+      #wid input:checked::after {
+        left: 19px;
+        background: #06203a;
+      }
+      #wid input:disabled {
+        opacity: 0.4;
+      }
+      .f {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 8px 12px;
+        align-items: center;
+      }
+      .f label {
+        color: var(--soft);
+      }
+      .f input[type='color'] {
+        padding: 4px;
+        width: 64px;
+      }
+      .f input[type='range'] {
+        padding: 0;
+        accent-color: var(--sky);
+      }
+      .f > * {
+        width: 100%;
+      }
+    </style>
+    <header class="wrap">
+      <h1>Gym-web Atari</h1>
+      <p>
+        All 104 Atari environments from Gymnasium. No games are included, so choose your own game
+        file to start. It stays on your device.
+      </p>
+    </header>
+    <main class="wrap build">
+      <div id="site"></div>
+      <form class="opts" id="opts" autocomplete="off">
+        <fieldset>
+          <legend>Widgets</legend>
+          <div id="wid"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Environment</legend>
+          <div class="f">
+            <label for="env">Name</label
+            ><select id="env"></select>
+            <label for="policy">Driven by</label
+            ><select id="policy">
+              <option value="demo">Demo controller</option>
+              <option value="random">Random actions</option>
+              <option value="manual">The visitor</option>
+              <option value="zero">Nothing</option>
+            </select>
+            <label for="seed">Seed</label
+            ><input id="seed" inputmode="numeric" placeholder="random" />
+            <label for="speed">Speed</label
+            ><select id="speed">
+              <option value="0.25">¼×</option>
+              <option value="1">Real time</option>
+              <option value="4">4×</option>
+              <option value="max">Flat out</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Look</legend>
+          <div class="f">
+            <label for="scheme">Site theme</label
+            ><select id="scheme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+            <label for="accent">Accent</label><input type="color" id="accent" />
+            <label for="height">View height</label
+            ><input type="range" id="height" min="200" max="560" step="20" />
+          </div>
+        </fieldset>
+      </form>
+    </main>
+    <style>
+      .code {
+        background: var(--deep);
+        padding-block: 32px 48px;
+      }
+      .code .wrap {
+        display: grid;
+        gap: 14px;
+      }
+      .code pre {
+        background: var(--bg);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .code p {
+        color: var(--soft);
+        max-width: 70ch;
+      }
+      code {
+        font:
+          14px 'JetBrains Mono',
+          ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <section class="code">
+      <div class="wrap">
+        <h2>Code for your site</h2>
+        <div class="row">
+          <label for="host">Hosted on</label
+          ><select id="host">
+            <option value="npm">npm, through jsDelivr</option>
+            <option value="github">GitHub, through jsDelivr</option>
+            <option value="self">Your own server</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="row" id="tabs" role="group" aria-label="Code format"
+            ><button data-t="html">HTML</button><button data-t="js">JavaScript</button
+            ><button data-t="react">React</button></span
+          ><button id="copy">Copy</button>
+        </div>
+        <pre id="out"></pre>
+        <p id="hint"></p>
+      </div>
+    </section>
+    <style>
+      footer {
+        padding-block: 24px 40px;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      a {
+        color: var(--sky);
+      }
+    </style>
+    <footer class="wrap">
+      Emulation: Arcade Learning Environment 0.12.0 by the Farama Foundation and contributors, built
+      on Stella. The Atari part of this page is free software under the GNU GPL version 2; its
+      <a href="https://github.com/Farama-Foundation/Arcade-Learning-Environment/tree/v0.12.0"
+        >source is on GitHub</a
+      >. Not affiliated with Atari or the Farama Foundation.
+    </footer>
+    <script type="module" src="../packages/gym-web-ale/src/index.js"></script>
+    <script type="module" src="builder.js"></script>
+  </body>
+</html>

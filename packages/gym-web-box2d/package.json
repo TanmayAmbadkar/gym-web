@@ -1,0 +1,48 @@
+{
+  "name": "gym-web-box2d",
+  "version": "1.0.0",
+  "description": "Gymnasium's Box2D environments for gym-web: LunarLander, BipedalWalker, CarRacing",
+  "license": "MIT AND Zlib AND LGPL-2.1-or-later",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./box2d.wasm": "./src/box2d.wasm",
+    "./raster.wasm": "./src/raster.wasm",
+    "./src/*": "./src/*"
+  },
+  "peerDependencies": {
+    "gym-web": "^1.0.0"
+  },
+  "sideEffects": true,
+  "files": [
+    "src",
+    "native",
+    "types",
+    "licenses",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "box2d",
+    "lunarlander",
+    "carracing",
+    "gymnasium",
+    "gym-web"
+  ],
+  "author": "Tanmay Ambadkar",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://tanmayambadkar.github.io/gym-web/",
+  "bugs": "https://github.com/TanmayAmbadkar/gym-web/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanmayAmbadkar/gym-web.git",
+    "directory": "packages/gym-web-box2d"
+  }
+}

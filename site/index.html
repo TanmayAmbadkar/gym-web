@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gym-web</title>
+    <meta
+      name="claude:search"
+      content="Demo pages for Gymnasium reinforcement learning environments in the browser. Watch hand-written neural networks play CartPole, LunarLander, CarRacing and MuJoCo robots, play against them, train a small network, or build an embeddable widget. Dark blue pages with live simulations. Also known as an RL playground or gym zoo."
+    />
+    <meta
+      name="description"
+      content="Gymnasium reinforcement learning environments in the browser, with demos you can watch, play and train."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 36px;
+        align-items: center;
+        padding-block: 24px 44px;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 7vw, 76px);
+      }
+      .hero p {
+        color: var(--soft);
+        margin-top: 14px;
+        max-width: 44ch;
+      }
+      .go {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .go a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        background: var(--lift);
+        color: var(--ink);
+      }
+      .go a:first-child {
+        background: var(--sky);
+        color: #06203a;
+        font-weight: 600;
+      }
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .demos {
+        list-style: none;
+        margin: 0;
+        padding-block: 0 44px;
+      }
+      .demos a {
+        display: grid;
+        grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+        gap: 4px 24px;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        text-decoration: none;
+        color: var(--soft);
+      }
+      .demos b {
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--ink);
+      }
+      .demos a:hover b {
+        color: var(--sky);
+      }
+      @media (max-width: 600px) {
+        .demos a {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .use {
+        background: var(--deep);
+        padding-block: 36px 48px;
+      }
+      .use h2 {
+        margin-bottom: 16px;
+      }
+      .use pre {
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="wrap nav" aria-label="Demos">
+      <a href="index.html" aria-current="page">Home</a><a href="watch.html">Watch</a
+      ><a href="play.html">Play</a><a href="train.html">Train</a><a href="builder.html">Builder</a>
+    </nav>
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1>Gym-web</h1>
+          <p>
+            Gymnasium's reinforcement learning environments, running in your browser. The same
+            states, actions and dynamics as the Python originals.
+          </p>
+          <div class="go">
+            <a href="watch.html">Watch a network play</a><a href="play.html">Play yourself</a>
+          </div>
+        </div>
+        <gym-env
+          env="LunarLander-v3"
+          policy="network"
+          widgets="view hud network"
+          style="--gym-height: 330px"
+        ></gym-env>
+      </section>
+      <ul class="wrap demos">
+        <li>
+          <a href="watch.html"
+            ><b>Watch</b
+            ><span
+              >A neural network for every built-in environment, with its units lighting up as it
+              decides.</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="play.html"
+            ><b>Play</b
+            ><span>Land, drive and balance against the network, from the same start.</span></a
+          >
+        </li>
+        <li>
+          <a href="train.html"
+            ><b>Train</b><span>Evolve a network from random weights, here in the page.</span></a
+          >
+        </li>
+        <li>
+          <a href="builder.html"
+            ><b>Builder</b
+            ><span>Choose the widgets you want and copy the code for your own site.</span></a
+          >
+        </li>
+        <li data-atari>
+          <a href="atari.html"><b>Atari</b><span>104 games. Bring your own game files.</span></a>
+        </li>
+        <li>
+          <a href="minimal.html"
+            ><b>Minimal</b
+            ><span>The shortest page that works, to copy as a starting point.</span></a
+          >
+        </li>
+      </ul>
+    </main>
+    <section class="use">
+      <div class="wrap">
+        <h2>On your own page</h2>
+        <pre>
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/gym-web@1/src/widget.js"&gt;&lt;/script&gt;
+
+&lt;gym-env env="CartPole-v1"&gt;&lt;/gym-env&gt;</pre>
+      </div>
+    </section>
+    <script type="module" src="../packages/gym-web/src/widget.js"></script>
+    <script type="module" src="../packages/gym-web-box2d/src/index.js"></script>
+    <script type="module" src="../packages/gym-web-policies/src/index.js"></script>
+  </body>
+</html>

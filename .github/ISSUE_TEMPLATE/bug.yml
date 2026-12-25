@@ -1,0 +1,24 @@
+name: Bug report
+description: Something is wrong or differs from Python Gymnasium
+labels: [bug]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Environment id and gym-web version
+      placeholder: LunarLander-v3, gym-web 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a difference from Python, include the seed, the actions and both observations.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser or Node version
+    validations:
+      required: true

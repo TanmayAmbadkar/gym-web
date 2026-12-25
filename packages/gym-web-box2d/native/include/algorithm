@@ -1,0 +1,7 @@
+#pragma once
+#include <stddef.h>
+namespace std {
+// Heap sort. Box2D only sorts broad-phase pairs, where equal items are identical, so the result does not depend on the method.
+template <class T, class F> void sift(T *a, size_t i, size_t n, F lt) { for (size_t c; (c = 2 * i + 1) < n; i = c) { if (c + 1 < n && lt(a[c], a[c + 1])) c++; if (!lt(a[i], a[c])) return; T t = a[i]; a[i] = a[c]; a[c] = t; } }
+template <class T, class F> void sort(T *a, T *e, F lt) { size_t n = e - a; for (size_t i = n / 2; i--;) sift(a, i, n, lt); while (n > 1) { n--; T t = a[0]; a[0] = a[n]; a[n] = t; sift(a, (size_t)0, n, lt); } }
+}

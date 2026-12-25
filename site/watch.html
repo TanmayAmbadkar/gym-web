@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Watch the networks - Gym-web</title>
+    <meta
+      name="description"
+      content="A neural network for every built-in Gymnasium environment, drawn live as it plays."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .watch {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 32px;
+        align-items: start;
+        padding-bottom: 48px;
+      }
+      @media (max-width: 900px) {
+        .watch {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .pick {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .pick {
+          display: block;
+          width: 100%;
+          margin-bottom: 14px;
+        }
+        .list {
+          display: none;
+        }
+      }
+      .list h2 {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0;
+        margin: 18px 0 4px;
+      }
+      .list h2:first-child {
+        margin-top: 0;
+      }
+      .list button {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        padding: 0 8px;
+      }
+      .list button span {
+        color: var(--soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .list button[aria-pressed='true'] {
+        background: var(--lift);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .facts {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+      .facts p {
+        max-width: 64ch;
+      }
+      .facts dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 32px;
+        margin: 0;
+      }
+      .facts dt {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .facts dd {
+        margin: 0;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="wrap nav" aria-label="Demos">
+      <a href="index.html">Home</a><a href="watch.html" aria-current="page">Watch</a
+      ><a href="play.html">Play</a><a href="train.html">Train</a><a href="builder.html">Builder</a>
+    </nav>
+    <header class="wrap head">
+      <h1>Watch the networks</h1>
+      <p>
+        Every network here had its weights written by hand or worked out from the rules. Some master
+        their environment, and some only stand up.
+      </p>
+    </header>
+    <main class="wrap watch">
+      <div>
+        <select class="pick" id="pick" aria-label="Environment"></select>
+        <div id="stage"></div>
+        <div class="facts">
+          <p id="about"></p>
+          <dl id="facts"></dl>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </main>
+    <script type="module" src="../packages/gym-web-box2d/src/index.js"></script>
+    <script type="module" src="../packages/gym-web-mujoco/src/index.js"></script>
+    <script type="module" src="watch.js"></script>
+  </body>
+</html>

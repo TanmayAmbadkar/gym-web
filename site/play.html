@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Play against the network - Gym-web</title>
+    <meta
+      name="description"
+      content="Play Gymnasium environments against a neural network from the same start."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 800px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .two h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .two h2 span {
+        font-variant-numeric: tabular-nums;
+      }
+      #result {
+        min-height: 3em;
+        margin: 18px 0;
+        font-size: 20px;
+      }
+      main {
+        padding-bottom: 48px;
+      }
+      gym-env {
+        --gym-height: 300px;
+      }
+      @media (max-width: 800px) {
+        /* The opponent goes on top, so your buttons stay under your thumbs and both are on screen. */
+        .two section:last-child {
+          order: -1;
+        }
+        gym-env {
+          --gym-height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="wrap nav" aria-label="Demos">
+      <a href="index.html">Home</a><a href="watch.html">Watch</a
+      ><a href="play.html" aria-current="page">Play</a><a href="train.html">Train</a
+      ><a href="builder.html">Builder</a>
+    </nav>
+    <header class="wrap head">
+      <h1>Play against the network</h1>
+      <p id="how"></p>
+    </header>
+    <main class="wrap">
+      <div class="row" id="games" role="group" aria-label="Game"></div>
+      <div class="two">
+        <section>
+          <h2>You <span id="mine"></span></h2>
+          <div id="you"></div>
+        </section>
+        <section>
+          <h2>Network <span id="its"></span></h2>
+          <div id="net"></div>
+        </section>
+      </div>
+      <p id="result" role="status"></p>
+      <button id="again">New round</button>
+    </main>
+    <script type="module" src="../packages/gym-web-box2d/src/index.js"></script>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

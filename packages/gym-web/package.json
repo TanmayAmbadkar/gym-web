@@ -1,0 +1,46 @@
+{
+  "name": "gym-web",
+  "version": "1.0.0",
+  "description": "Gymnasium reinforcement learning environments in the browser, with embeddable widgets",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./widget": {
+      "types": "./types/widget.d.ts",
+      "default": "./src/widget.js"
+    },
+    "./src/*": "./src/*"
+  },
+  "sideEffects": true,
+  "files": [
+    "src",
+    "types",
+    "licenses",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "gymnasium",
+    "gym",
+    "reinforcement-learning",
+    "cartpole",
+    "web-component"
+  ],
+  "license": "MIT",
+  "author": "Tanmay Ambadkar",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://tanmayambadkar.github.io/gym-web/",
+  "bugs": "https://github.com/TanmayAmbadkar/gym-web/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanmayAmbadkar/gym-web.git",
+    "directory": "packages/gym-web"
+  }
+}

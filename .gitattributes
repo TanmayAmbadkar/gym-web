@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.wasm binary
+packages/*/vendor/** linguist-vendored
+packages/gym-web-box2d/native/Box2D/** linguist-vendored
+packages/gym-web/src/images.js linguist-generated
+packages/gym-web-mujoco/src/assets.js linguist-generated

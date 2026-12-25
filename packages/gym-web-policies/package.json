@@ -1,0 +1,44 @@
+{
+  "name": "gym-web-policies",
+  "version": "1.0.0",
+  "description": "Hand-written neural networks that play gym-web's environments",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./src/*": "./src/*"
+  },
+  "peerDependencies": {
+    "gym-web": "^1.0.0"
+  },
+  "sideEffects": true,
+  "files": [
+    "src",
+    "types",
+    "licenses",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "neural-network",
+    "reinforcement-learning",
+    "gymnasium",
+    "gym-web"
+  ],
+  "license": "MIT",
+  "author": "Tanmay Ambadkar",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://tanmayambadkar.github.io/gym-web/",
+  "bugs": "https://github.com/TanmayAmbadkar/gym-web/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanmayAmbadkar/gym-web.git",
+    "directory": "packages/gym-web-policies"
+  }
+}

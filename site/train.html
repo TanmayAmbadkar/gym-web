@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Train a network - Gym-web</title>
+    <meta
+      name="description"
+      content="Evolve a small neural network from random weights in your browser."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+        padding-bottom: 24px;
+      }
+      @media (max-width: 800px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      #chart {
+        width: 100%;
+        height: 300px;
+        background: var(--deep);
+        border-radius: 8px;
+        display: block;
+      }
+      .two h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      #status {
+        margin-top: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        padding-bottom: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="wrap nav" aria-label="Demos">
+      <a href="index.html">Home</a><a href="watch.html">Watch</a><a href="play.html">Play</a
+      ><a href="train.html" aria-current="page">Train</a><a href="builder.html">Builder</a>
+    </nav>
+    <header class="wrap head">
+      <h1>Train a network</h1>
+      <p>
+        Start from random weights, try 40 variations, keep the best eight and repeat. This is the
+        cross-entropy method, and it runs entirely in this page.
+      </p>
+    </header>
+    <main class="wrap">
+      <div class="row">
+        <label for="env">Environment</label
+        ><select id="env">
+          <option>CartPole-v1</option>
+          <option>Acrobot-v1</option>
+          <option>Pendulum-v1</option></select
+        ><button id="go" aria-pressed="true">Train</button
+        ><button id="save" disabled>Copy weights</button>
+      </div>
+      <div class="two">
+        <section>
+          <h2>Score by generation</h2>
+          <canvas
+            id="chart"
+            role="img"
+            aria-label="Best and average score of each generation"
+          ></canvas>
+          <p id="status" role="status">Press Train to begin.</p>
+        </section>
+        <section>
+          <h2>Best so far</h2>
+          <div id="stage"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="train.js"></script>
+  </body>
+</html>

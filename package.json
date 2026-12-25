@@ -1,0 +1,38 @@
+{
+  "name": "gym-web-repo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build-site.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint . --fix && prettier --write .",
+    "typecheck": "tsc -p test/types",
+    "test": "node --test test/*.test.js",
+    "check-packages": "node scripts/check-packages.js",
+    "check": "npm run lint && npm run typecheck && npm test && npm run check-packages"
+  },
+  "author": "Tanmay Ambadkar",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "homepage": "https://tanmayambadkar.github.io/gym-web/",
+  "bugs": "https://github.com/TanmayAmbadkar/gym-web/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanmayAmbadkar/gym-web.git"
+  }
+}

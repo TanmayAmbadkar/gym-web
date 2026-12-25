@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+__pycache__/
+.ruff_cache/
+packages/gym-web-box2d/native/out/
+test/parity/ref_*.json
+test/parity/result_*.json
+MUJOCO_LOG.TXT

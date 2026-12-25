@@ -1,0 +1,4 @@
+Acrobot's dynamics derive from RLPy, by way of Gymnasium's acrobot.py, whose header reads:
+Copyright 2013, RLPy http://acl.mit.edu/RLPy
+Credits: Alborz Geramifard, Robert H. Klein, Christoph Dann, William Dabney, Jonathan P. How
+License: BSD 3-Clause

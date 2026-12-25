@@ -1,0 +1,13 @@
+# Generated or third-party files
+packages/*/vendor
+packages/*/native/Box2D
+packages/*/native/include
+packages/gym-web/src/images.js
+packages/gym-web/src/ziggurat-tables.js
+packages/gym-web-ale/src/ale.js
+packages/gym-web-box2d/src/digits.js
+packages/gym-web-mujoco/src/assets.js
+packages/gym-web-mujoco/src/mujoco.js
+test/fixtures
+package-lock.json
+dist
